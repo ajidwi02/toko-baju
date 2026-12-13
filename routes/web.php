@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductVariantController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController as ShopProductController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/products', [ShopProductController::class, 'index'])->name('products.index');
 Route::get('/products/{slug}', [ShopProductController::class, 'show'])->name('products.show');
+
+// Keranjang: wajib login (tidak ada keranjang guest)
+Route::middleware('auth')->group(function () {
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart/items', [CartController::class, 'store'])->name('cart.store');
+    Route::patch('/cart/items/{item}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.destroy');
+});
 
 // Breeze dashboard: arahkan sesuai role (sementara; digantikan fase katalog/admin)
 Route::get('/dashboard', function () {

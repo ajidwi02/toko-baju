@@ -24,6 +24,17 @@ class CartItem extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Alias untuk DoD Fase 5: with('variant.product').
+     */
+    public function variant()
+    {
+        return $this->belongsTo(ProductVariant::class, 'product_variant_id');
+    }
+
+    /**
+     * Nama relasi lama dari Fase 1; dipertahankan agar kode lain tetap valid.
+     */
     public function productVariant()
     {
         return $this->belongsTo(ProductVariant::class);

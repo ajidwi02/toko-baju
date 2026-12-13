@@ -75,6 +75,23 @@
                     @if ($selectedVariant && $selectedVariant->stock === 0)
                         <p class="mt-1 text-sm text-red-600">Stok habis untuk kombinasi ini.</p>
                     @endif
+
+                    @if ($selectedVariant && $selectedVariant->stock > 0)
+                        <form method="POST" action="{{ route('cart.store') }}" class="mt-4 flex items-end gap-3">
+                            @csrf
+                            <input type="hidden" name="product_variant_id" value="{{ $selectedVariant->id }}">
+                            <div>
+                                <label for="quantity" class="block text-sm font-medium text-gray-700">Jumlah</label>
+                                <input id="quantity" type="number" name="quantity" value="1" min="1"
+                                       max="{{ $selectedVariant->stock }}"
+                                       class="mt-1 w-24 rounded-md border-gray-300 shadow-sm">
+                            </div>
+                            <button type="submit"
+                                    class="inline-flex items-center rounded-md border border-transparent bg-gray-800 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white hover:bg-gray-700">
+                                Tambah ke Keranjang
+                            </button>
+                        </form>
+                    @endif
                 @endif
             </div>
         </div>

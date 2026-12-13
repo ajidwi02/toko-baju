@@ -25,6 +25,14 @@
                            class="{{ request()->routeIs('products.*') ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900' }}">
                             Katalog
                         </a>
+                        <a href="{{ route('cart.index') }}"
+                           class="{{ request()->routeIs('cart.*') ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900' }}">
+                            @auth
+                                Keranjang ({{ $cartItemCount }})
+                            @else
+                                Keranjang
+                            @endauth
+                        </a>
 
                         @auth
                             @if (auth()->user()->isAdmin())
@@ -45,6 +53,9 @@
         </header>
 
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            @include('partials.flash')
+            @include('partials.errors')
+
             @yield('content')
         </main>
 

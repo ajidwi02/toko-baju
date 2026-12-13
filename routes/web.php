@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductVariantController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController as ShopProductController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,9 +15,10 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Area publik / customer
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/products', [ShopProductController::class, 'index'])->name('products.index');
+Route::get('/products/{slug}', [ShopProductController::class, 'show'])->name('products.show');
 
 // Breeze dashboard: arahkan sesuai role (sementara; digantikan fase katalog/admin)
 Route::get('/dashboard', function () {
@@ -32,7 +35,7 @@ Route::prefix('admin')
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('categories', CategoryController::class)->except(['show']);
-        Route::resource('products', ProductController::class)->except(['show']);
+        Route::resource('products', AdminProductController::class)->except(['show']);
 
         Route::post('products/{product}/variants', [ProductVariantController::class, 'store'])
             ->name('products.variants.store');

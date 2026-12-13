@@ -29,6 +29,7 @@ class CategoryController extends Controller
         $data['slug'] = $this->generateUniqueSlug($data['name']);
 
         Category::create($data);
+        Category::forgetCached();
 
         return redirect()
             ->route('admin.categories.index')
@@ -50,6 +51,7 @@ class CategoryController extends Controller
         }
 
         $category->update($data);
+        Category::forgetCached();
 
         return redirect()
             ->route('admin.categories.index')
@@ -66,6 +68,7 @@ class CategoryController extends Controller
         }
 
         $category->delete();
+        Category::forgetCached();
 
         return redirect()
             ->route('admin.categories.index')

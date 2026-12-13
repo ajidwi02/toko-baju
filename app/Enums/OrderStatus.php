@@ -24,4 +24,19 @@ final class OrderStatus
             self::EXPIRED,
         ];
     }
+
+    public static function label(string $status): string
+    {
+        $labels = [
+            self::PENDING_PAYMENT => 'Menunggu Pembayaran',
+            self::PAID => 'Dibayar',
+            self::PROCESSING => 'Diproses',
+            self::SHIPPED => 'Dikirim',
+            self::COMPLETED => 'Selesai',
+            self::CANCELLED => 'Dibatalkan',
+            self::EXPIRED => 'Kedaluwarsa',
+        ];
+
+        return $labels[$status] ?? $status;
+    }
 }

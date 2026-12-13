@@ -35,6 +35,13 @@
                         </a>
 
                         @auth
+                            <a href="{{ route('orders.index') }}"
+                               class="{{ request()->routeIs('orders.*') ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900' }}">
+                                Pesanan
+                            </a>
+                        @endauth
+
+                        @auth
                             @if (auth()->user()->isAdmin())
                                 <a href="{{ route('admin.dashboard') }}" class="text-gray-600 hover:text-gray-900">Admin</a>
                             @endif

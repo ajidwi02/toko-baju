@@ -89,5 +89,12 @@
                 </tfoot>
             </table>
         </div>
+
+        <div class="mt-4 flex justify-end">
+            <a href="{{ route('checkout.index') }}"
+               class="rounded-md bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700">
+                Lanjut ke Checkout
+            </a>
+        </div>
     @endif
 @endsection

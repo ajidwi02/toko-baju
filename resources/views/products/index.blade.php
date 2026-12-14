@@ -1,51 +1,132 @@
 @extends('layouts.shop')
 
-@section('title', 'Katalog — Toko Baju Online')
+@section('title', 'Katalog - Toko Baju Online')
 
 @section('content')
-    <h1 class="text-2xl font-bold">Katalog</h1>
+    @php
+        $toneMap = [
+            'kaos' => 'red',
+            'kemeja' => 'green',
+            'celana' => 'indigo',
+            'jaket' => 'orange',
+            'aksesoris' => 'yellow',
+        ];
+        $toneHexMap = [
+            'red' => '#D3262B',
+            'green' => '#1E8A4A',
+            'indigo' => '#2F2E85',
+            'orange' => '#F29A1F',
+            'yellow' => '#F7C531',
+            'silver' => '#B8B9BE',
+        ];
 
-    <form method="GET" action="{{ route('products.index') }}" class="mt-4 flex flex-wrap items-center gap-2">
-        @if ($categorySlug !== '')
-            <input type="hidden" name="category" value="{{ $categorySlug }}">
-        @endif
+        $activeCategory = $categorySlug !== '' ? $categories->firstWhere('slug', $categorySlug) : null;
+        $hasFilter = $search !== '' || $categorySlug !== '';
+    @endphp
 
-        <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama produk..."
-               class="w-72 rounded-md border-gray-300 shadow-sm">
+    <section class="catalog-masthead grain" aria-labelledby="catalog-title">
+        <div class="catalog-masthead__grid">
+            <div class="catalog-masthead__copy">
+                <p class="catalog-masthead__eyebrow">Indeks cetak</p>
+                <h1 class="catalog-masthead__title" id="catalog-title">Katalog edisi lengkap.</h1>
+                <p class="catalog-masthead__lead">Semua rak dibuka. Saring per kategori atau cari langsung nama barangnya, lalu buka potongan yang cocok.</p>
+            </div>
 
-        <button type="submit"
-                class="inline-flex items-center px-4 py-2 bg-gray-800 rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
-            Cari
-        </button>
+            <div class="catalog-masthead__stamp" aria-hidden="true">
+                <svg viewBox="0 0 160 160" focusable="false">
+                    <circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <circle cx="80" cy="80" r="60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+                    <text x="80" y="54" text-anchor="middle" font-family="Roboto Slab, Georgia, serif" font-size="10" font-weight="700" letter-spacing="2.4" fill="currentColor">TOKO BAJU</text>
+                    <text x="80" y="93" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="27" font-weight="800" letter-spacing="1.5" fill="currentColor">KATALOG</text>
+                    <text x="80" y="114" text-anchor="middle" font-family="Roboto Slab, Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.6" fill="currentColor">CETAK {{ date('Y') }}</text>
+                </svg>
+            </div>
+        </div>
+    </section>
 
-        @if ($search !== '' || $categorySlug !== '')
-            <a href="{{ route('products.index') }}" class="text-sm text-gray-600 hover:underline">Reset</a>
-        @endif
-    </form>
+    <section class="catalog-tools" aria-label="Cari dan saring katalog">
+        <form class="catalog-search" method="GET" action="{{ route('products.index') }}" role="search">
+            @if ($categorySlug !== '')
+                <input type="hidden" name="category" value="{{ $categorySlug }}">
+            @endif
 
-    <div class="mt-4 flex flex-wrap gap-2">
-        <a href="{{ route('products.index', $search !== '' ? ['q' => $search] : []) }}"
-           class="rounded-full border px-3 py-1 text-sm {{ $categorySlug === '' ? 'border-gray-800 bg-gray-800 text-white' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400' }}">
-            Semua
-        </a>
+            <label class="catalog-search__label" for="catalog-q">Cari di katalog</label>
 
-        @foreach ($categories as $category)
-            <a href="{{ route('products.index', array_filter(['category' => $category->slug, 'q' => $search])) }}"
-               class="rounded-full border px-3 py-1 text-sm {{ $categorySlug === $category->slug ? 'border-gray-800 bg-gray-800 text-white' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400' }}">
-                {{ $category->name }}
+            <div class="catalog-search__row">
+                <input class="catalog-search__input"
+                       id="catalog-q"
+                       type="search"
+                       name="q"
+                       value="{{ $search }}"
+                       placeholder="Tulis nama barang..."
+                       autocomplete="off">
+
+                <button class="retro-btn retro-btn--solid catalog-search__submit" type="submit">Cari</button>
+
+                @if ($hasFilter)
+                    <a class="catalog-search__reset" href="{{ route('products.index') }}">Tampilkan semua</a>
+                @endif
+            </div>
+        </form>
+
+        <nav class="catalog-chips" aria-label="Saring per rak">
+            <span class="catalog-chips__label">Rak</span>
+
+            <a class="catalog-chip {{ $categorySlug === '' ? 'is-active' : '' }}"
+               href="{{ route('products.index', $search !== '' ? ['q' => $search] : []) }}"
+               @if ($categorySlug === '') aria-current="page" @endif>
+                Semua
             </a>
-        @endforeach
+
+            @foreach ($categories as $category)
+                @php
+                    $tone = $toneMap[$category->slug] ?? 'silver';
+                    $isActive = $categorySlug === $category->slug;
+                @endphp
+
+                <a class="catalog-chip {{ $isActive ? 'is-active' : '' }}"
+                   href="{{ route('products.index', array_filter(['category' => $category->slug, 'q' => $search])) }}"
+                   style="--tone: {{ $toneHexMap[$tone] }}"
+                   @if ($isActive) aria-current="page" @endif>
+                    {{ $category->name }}
+                </a>
+            @endforeach
+        </nav>
+    </section>
+
+    <h2 class="visually-hidden">Hasil produk</h2>
+
+    <div class="catalog-results">
+        <p class="catalog-results__count">
+            <strong>{{ $products->total() }}</strong> produk
+            @if ($activeCategory)
+                <span>di rak {{ $activeCategory->name }}</span>
+            @endif
+            @if ($search !== '')
+                <span>untuk "{{ $search }}"</span>
+            @endif
+        </p>
+
+        @if ($products->hasPages())
+            <p class="catalog-results__pages">Halaman {{ $products->currentPage() }} dari {{ $products->lastPage() }}</p>
+        @endif
     </div>
 
-    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        @forelse ($products as $product)
-            @include('products._card', ['product' => $product])
-        @empty
-            <p class="text-gray-500">Tidak ada produk yang cocok.</p>
-        @endforelse
-    </div>
+    @if ($products->isNotEmpty())
+        <div class="catalog-grid">
+            @foreach ($products as $product)
+                <div class="catalog-grid__item" style="--i: {{ min($loop->index, 8) }}">
+                    @include('products._retro-card', ['product' => $product])
+                </div>
+            @endforeach
+        </div>
 
-    <div class="mt-6">
-        {{ $products->links() }}
-    </div>
+        {{ $products->links('pagination.retro') }}
+    @else
+        <div class="catalog-empty">
+            <p class="catalog-empty__title">Tidak ada produk yang cocok.</p>
+            <p class="catalog-empty__text">Coba kata kunci lain, pilih rak berbeda, atau tampilkan semua produk untuk melihat edisi lengkap.</p>
+            <a class="retro-btn retro-btn--solid" href="{{ route('products.index') }}">Tampilkan semua</a>
+        </div>
+    @endif
 @endsection

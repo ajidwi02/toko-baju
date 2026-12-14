@@ -1,11 +1,13 @@
 @if (session('success'))
-    <div class="mb-4 rounded border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800">
-        {{ session('success') }}
+    <div class="notice notice--success" role="status">
+        <p class="notice__title">Berhasil</p>
+        <p>{{ session('success') }}</p>
     </div>
 @endif
 
 @if (session('error'))
-    <div class="mb-4 rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-        {{ session('error') }}
+    <div class="notice notice--error" role="alert">
+        <p class="notice__title">Ada yang perlu dicek</p>
+        <p>{{ session('error') }}</p>
     </div>
 @endif

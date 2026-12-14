@@ -7,67 +7,68 @@
 
         <title>@yield('title', config('app.name', 'Toko Baju Online'))</title>
 
-        <!-- Fonts -->
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/storefront.css') }}">
     </head>
-    <body class="font-sans antialiased bg-gray-50 text-gray-900">
-        <header class="bg-white border-b border-gray-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex h-16 items-center justify-between">
-                    <a href="{{ route('home') }}" class="text-lg font-bold">Toko Baju</a>
+    <body class="shop-body">
+        <a class="skip-link" href="#konten">Lompat ke konten</a>
 
-                    <nav class="flex items-center gap-4 text-sm">
-                        <a href="{{ route('home') }}"
-                           class="{{ request()->routeIs('home') ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900' }}">
-                            Beranda
-                        </a>
-                        <a href="{{ route('products.index') }}"
-                           class="{{ request()->routeIs('products.*') ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900' }}">
-                            Katalog
-                        </a>
-                        <a href="{{ route('cart.index') }}"
-                           class="{{ request()->routeIs('cart.*') ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900' }}">
-                            @auth
-                                Keranjang ({{ $cartItemCount }})
-                            @else
-                                Keranjang
-                            @endauth
-                        </a>
+        <header class="shop-head">
+            <div class="shop-wrap shop-head__inner">
+                <a class="shop-brand" href="{{ route('home') }}">
+                    <span class="shop-brand__word">Toko Baju</span>
+                    <span class="shop-brand__stamp">Katalog cetak</span>
+                </a>
 
-                        @auth
-                            <a href="{{ route('orders.index') }}"
-                               class="{{ request()->routeIs('orders.*') ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900' }}">
-                                Pesanan
-                            </a>
-                        @endauth
+                <nav class="shop-nav" aria-label="Navigasi toko">
+                    @include('layouts._shop-links', ['mobile' => false])
+                </nav>
 
-                        @auth
-                            @if (auth()->user()->isAdmin())
-                                <a href="{{ route('admin.dashboard') }}" class="text-gray-600 hover:text-gray-900">Admin</a>
-                            @endif
-                            <span class="hidden sm:inline text-gray-400">{{ auth()->user()->name }}</span>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="text-gray-600 hover:text-gray-900">Keluar</button>
-                            </form>
-                        @else
-                            <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900">Masuk</a>
-                            <a href="{{ route('register') }}" class="text-gray-600 hover:text-gray-900">Daftar</a>
-                        @endauth
-                    </nav>
-                </div>
+                <details class="shop-menu">
+                    <summary class="shop-menu__button">
+                        <span class="shop-menu__bars" aria-hidden="true"></span>
+                        Menu
+                    </summary>
+                    <div class="shop-menu__panel">
+                        @include('layouts._shop-links', ['mobile' => true])
+                    </div>
+                </details>
             </div>
         </header>
 
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main id="konten" class="shop-main">
             @include('partials.flash')
             @include('partials.errors')
 
             @yield('content')
         </main>
 
-        <footer class="border-t border-gray-200 bg-white py-6">
-            <p class="text-center text-sm text-gray-500">&copy; {{ date('Y') }} Toko Baju Online</p>
+        <footer class="shop-foot">
+            <div class="shop-wrap shop-foot__inner">
+                <div class="shop-foot__brand">
+                    <p class="shop-foot__word">Toko Baju</p>
+                    <p class="shop-foot__note">Pakaian dengan rasa katalog cetak lama.</p>
+                </div>
+
+                <nav class="shop-foot__links" aria-label="Navigasi kaki">
+                    <a href="{{ route('home') }}">Beranda</a>
+                    <a href="{{ route('products.index') }}">Katalog</a>
+                    <a href="{{ route('cart.index') }}">Keranjang</a>
+                    @auth
+                        <a href="{{ route('orders.index') }}">Pesanan</a>
+                    @else
+                        <a href="{{ route('login') }}">Masuk</a>
+                    @endauth
+                </nav>
+
+                <p class="shop-foot__legal">&copy; {{ date('Y') }} Toko Baju Online. Dicetak ulang untuk web.</p>
+            </div>
         </footer>
+
+        <script src="{{ asset('js/retro.js') }}" defer></script>
     </body>
 </html>

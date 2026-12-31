@@ -15,8 +15,8 @@ class ProductController extends Controller
     {
         $search = trim((string) $request->query('q'));
 
-        // with('category') mencegah N+1; withCount('variants') untuk kolom varian.
-        $products = Product::with('category')
+        // with(['category', 'primaryImage']) mencegah N+1; withCount('variants') untuk kolom varian.
+        $products = Product::with(['category', 'primaryImage'])
             ->withCount('variants')
             ->when($search !== '', function ($query) use ($search) {
                 $query->where('name', 'like', '%'.$search.'%');

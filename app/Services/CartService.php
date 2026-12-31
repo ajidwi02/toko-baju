@@ -16,7 +16,7 @@ class CartService
     {
         return CartItem::query()
             ->where('user_id', $userId)
-            ->with(['variant.product'])
+            ->with(['variant.product.primaryImage'])
             ->orderBy('id')
             ->get();
     }

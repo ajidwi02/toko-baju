@@ -1,0 +1,738 @@
+/* ============================================================
+   admin-category-edit.css - Lembar Revisi Kategori
+   Dimuat hanya oleh resources/views/admin/categories/edit.blade.php.
+   Semua selector berawalan .kedit- agar tidak bocor ke halaman lain.
+   ============================================================ */
+
+/* ---------- Halaman dan layout ---------- */
+
+.kedit-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.kedit-page > .notice {
+  margin: 0;
+}
+
+.kedit-page .kedit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* ---------- Header halaman ---------- */
+
+.kedit-page .kedit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--color-ink);
+  min-width: 0;
+  animation: kedit-head-in 340ms var(--ease-out) both;
+}
+
+.kedit-page .kedit-head__copy {
+  min-width: 0;
+}
+
+.kedit-page .kedit-kicker {
+  margin: 0 0 5px;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.kedit-page .kedit-title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(34px, 6vw, 48px)/0.92 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 8px 0 0;
+  max-width: 68ch;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.4 var(--font-ui);
+}
+
+.kedit-page .kedit-meta__card {
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kedit-page .kedit-meta__name {
+  color: var(--color-ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-meta__slug {
+  color: var(--color-ink-soft);
+  font: 500 13px/1.4 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-meta__sep {
+  color: var(--color-accent-orange);
+  font-weight: 700;
+}
+
+.kedit-page .kedit-head__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.kedit-page .kedit-stamp {
+  display: inline-grid;
+  place-items: center;
+  padding: 7px 12px;
+  border: 2px solid var(--color-accent-red);
+  outline: 1px solid var(--color-accent-red);
+  outline-offset: -5px;
+  color: var(--color-accent-red);
+  font: 800 15px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+  animation: kedit-stamp-in 360ms var(--ease-out) 90ms both;
+}
+
+.kedit-page .kedit-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  font: 700 12px/1 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.kedit-page .kedit-back:hover {
+  background: var(--color-ink);
+  color: var(--color-label-text);
+  transform: translateY(-1px);
+}
+
+.kedit-page .kedit-back:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Preview kartu tersimpan ---------- */
+
+.kedit-page .kedit-preview {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+  animation: kedit-preview-in 360ms var(--ease-out) both;
+}
+
+.kedit-page .kedit-preview::before,
+.kedit-page .kedit-sheet::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  left: -2px;
+  height: 6px;
+  background: var(--color-accent-orange);
+  transform-origin: left center;
+}
+
+.kedit-page .kedit-preview::before {
+  animation: kedit-rule-in 400ms var(--ease-out) both;
+}
+
+.kedit-page .kedit-sheet::before {
+  animation: kedit-rule-in 400ms var(--ease-out) 100ms both;
+}
+
+.kedit-page .kedit-preview__kicker {
+  margin: 0;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.kedit-page .kedit-preview__title {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(22px, 3vw, 28px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-card {
+  min-width: 0;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  animation: kedit-card-in 320ms var(--ease-out) 120ms both;
+}
+
+.kedit-page .kedit-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--color-ink);
+  background: linear-gradient(180deg, var(--color-indigo-900), var(--color-indigo-700));
+  color: var(--color-label-text);
+}
+
+.kedit-page .kedit-card__no {
+  color: var(--color-accent-yellow);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.kedit-page .kedit-card__badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-yellow);
+  color: var(--color-ink);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kedit-page .kedit-card__body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.kedit-page .kedit-card__label {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink-soft);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.kedit-page .kedit-card__name {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(22px, 3vw, 28px)/1.05 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-card__slug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  max-width: none;
+}
+
+.kedit-page .kedit-card__slug-label {
+  color: var(--color-ink-soft);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.kedit-page .kedit-card__slug-value {
+  padding: 3px 7px;
+  border: 1px dashed rgba(27, 27, 27, 0.3);
+  background: var(--color-paper-light);
+  color: var(--color-ink-soft);
+  font: 500 13px/1.3 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-card__note {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink-soft);
+  font: 400 14px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-card__note-empty {
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.kedit-page .kedit-preview__hint {
+  margin: 0;
+  max-width: none;
+  padding-left: 10px;
+  border-left: 3px solid var(--color-accent-orange);
+  color: var(--color-ink-soft);
+  font: 400 12px/1.45 var(--font-ui);
+}
+
+/* ---------- Lembar form revisi ---------- */
+
+.kedit-page .kedit-sheet {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+  animation: kedit-sheet-in 360ms var(--ease-out) 100ms both;
+}
+
+.kedit-page .kedit-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-ink);
+  min-width: 0;
+}
+
+.kedit-page .kedit-sheet__kicker {
+  margin: 0 0 4px;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.kedit-page .kedit-sheet__title {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(24px, 3.4vw, 32px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-sheet__stamp {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 2px solid var(--color-accent-red);
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(2deg);
+}
+
+.kedit-page .kedit-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.kedit-page .kedit-field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.kedit-page .kedit-field--name {
+  animation: kedit-field-in 280ms var(--ease-out) 40ms both;
+}
+
+.kedit-page .kedit-field--slug {
+  animation: kedit-field-in 280ms var(--ease-out) 90ms both;
+}
+
+.kedit-page .kedit-field--description {
+  animation: kedit-field-in 280ms var(--ease-out) 140ms both;
+}
+
+.kedit-page .kedit-field__label {
+  display: block;
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 700 12px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kedit-page .kedit-field__help {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+  font: 400 12px/1.45 var(--font-ui);
+}
+
+.kedit-page .kedit-field__input,
+.kedit-page .kedit-field .kedit-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid rgba(27, 27, 27, 0.45);
+  border-radius: var(--radius-label);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 500 15px/1.5 var(--font-ui);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.kedit-page .kedit-field__input:focus,
+.kedit-page .kedit-field .kedit-field__input:focus {
+  border-color: var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.18);
+}
+
+.kedit-page .kedit-field__input:focus-visible,
+.kedit-page .kedit-field .kedit-field__input:focus-visible {
+  outline: 3px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.kedit-page .kedit-field__input--textarea,
+.kedit-page .kedit-field .kedit-field__input--textarea {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.kedit-page .kedit-slug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  max-width: none;
+}
+
+.kedit-page .kedit-slug__value {
+  padding: 3px 7px;
+  border: 1px dashed rgba(27, 27, 27, 0.3);
+  background: var(--color-paper);
+  color: var(--color-ink-soft);
+  font: 500 13px/1.3 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.kedit-page .kedit-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(27, 27, 27, 0.2);
+  animation: kedit-field-in 280ms var(--ease-out) 190ms both;
+}
+
+.kedit-page .kedit-btn,
+.kedit-page .kedit-btn[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+  font: 700 13px/1 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.2);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+    transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.kedit-page .kedit-btn:hover,
+.kedit-page .kedit-btn[type="submit"]:hover {
+  transform: translateY(-1px);
+}
+
+.kedit-page .kedit-btn:active,
+.kedit-page .kedit-btn[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+.kedit-page .kedit-btn.kedit-btn--ghost,
+.kedit-page .kedit-btn.kedit-btn--ghost[type="submit"] {
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.kedit-page .kedit-btn.kedit-btn--ghost:hover,
+.kedit-page .kedit-btn.kedit-btn--ghost[type="submit"]:hover {
+  background: rgba(27, 27, 27, 0.08);
+}
+
+.kedit-page .kedit-btn.kedit-btn--primary,
+.kedit-page .kedit-btn.kedit-btn--primary[type="submit"] {
+  background: var(--color-accent-orange);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.2);
+}
+
+.kedit-page .kedit-btn.kedit-btn--primary:hover,
+.kedit-page .kedit-btn.kedit-btn--primary[type="submit"]:hover {
+  background: var(--color-accent-yellow);
+}
+
+/* ---------- Alert validasi ---------- */
+
+.kedit-page .kedit-alert {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent-red);
+  background: var(--color-paper-light);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  animation: kedit-field-in 240ms var(--ease-out) both;
+}
+
+.kedit-page .kedit-alert__title {
+  display: block;
+  margin: 0 0 6px;
+  max-width: none;
+  color: var(--color-ink);
+  font: 700 13px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.kedit-page .kedit-alert__list {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--color-ink);
+  font: 500 14px/1.5 var(--font-ui);
+}
+
+/* ---------- Keyframe ---------- */
+
+@keyframes kedit-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kedit-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes kedit-rule-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kedit-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kedit-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-0.8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes kedit-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kedit-field-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsif ---------- */
+
+@media (min-width: 1024px) {
+  .kedit-page .kedit-layout {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .kedit-page .kedit-preview {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+
+  .kedit-page .kedit-sheet {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .kedit-page .kedit-field__input,
+  .kedit-page .kedit-field .kedit-field__input {
+    font-size: 16px;
+  }
+
+  .kedit-page .kedit-preview,
+  .kedit-page .kedit-sheet {
+    padding: 14px;
+  }
+
+  .kedit-page .kedit-head__side {
+    width: 100%;
+  }
+
+  .kedit-page .kedit-form__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .kedit-page .kedit-btn,
+  .kedit-page .kedit-btn[type="submit"] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .kedit-page {
+    gap: 14px;
+  }
+
+  .kedit-page .kedit-card__body {
+    padding: 12px;
+  }
+
+  .kedit-page .kedit-preview,
+  .kedit-page .kedit-sheet {
+    box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  }
+
+  .kedit-page .kedit-sheet__head {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kedit-page .kedit-head,
+  .kedit-page .kedit-stamp,
+  .kedit-page .kedit-preview,
+  .kedit-page .kedit-preview::before,
+  .kedit-page .kedit-card,
+  .kedit-page .kedit-sheet,
+  .kedit-page .kedit-sheet::before,
+  .kedit-page .kedit-field,
+  .kedit-page .kedit-form__actions,
+  .kedit-page .kedit-alert,
+  .kedit-page .kedit-btn,
+  .kedit-page .kedit-back {
+    animation: none;
+    transition: none;
+  }
+
+  .kedit-page .kedit-btn:hover,
+  .kedit-page .kedit-btn:active,
+  .kedit-page .kedit-back:hover {
+    transform: none;
+  }
+}

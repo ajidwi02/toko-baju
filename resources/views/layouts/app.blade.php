@@ -13,6 +13,7 @@
 
         <link rel="stylesheet" href="{{ asset('css/base.css') }}">
         <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+        @stack('styles')
     </head>
     <body class="admin-body">
         <div class="admin-shell">
@@ -30,5 +31,6 @@
                 {{ $slot }}
             </main>
         </div>
+        @stack('scripts')
     </body>
 </html>

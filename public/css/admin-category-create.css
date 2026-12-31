@@ -1,0 +1,760 @@
+/* ============================================================
+   admin-category-create.css - Kartu Indeks Baru
+   Dimuat hanya oleh resources/views/admin/categories/create.blade.php.
+   Semua selector berawalan .knew- agar tidak bocor ke halaman lain.
+   ============================================================ */
+
+/* ---------- Halaman dan layout ---------- */
+
+.knew-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.knew-page > .notice {
+  margin: 0;
+}
+
+.knew-page .knew-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "sheet"
+    "preview";
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* ---------- Header halaman ---------- */
+
+.knew-page .knew-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--color-ink);
+  animation: knew-head-in 340ms var(--ease-out) both;
+}
+
+.knew-page .knew-head__copy {
+  min-width: 0;
+}
+
+.knew-page .knew-kicker {
+  margin: 0 0 5px;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.knew-page .knew-title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(34px, 6vw, 48px)/0.92 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 8px 0 0;
+  max-width: 68ch;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.4 var(--font-ui);
+}
+
+.knew-page .knew-meta__card {
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.knew-page .knew-meta__name {
+  color: var(--color-ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-meta__sep {
+  color: var(--color-accent-orange);
+  font-weight: 700;
+}
+
+.knew-page .knew-head__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.knew-page .knew-stamp {
+  display: inline-grid;
+  place-items: center;
+  padding: 7px 12px;
+  border: 2px solid var(--color-accent-red);
+  outline: 1px solid var(--color-accent-red);
+  outline-offset: -5px;
+  color: var(--color-accent-red);
+  font: 800 15px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+  animation: knew-stamp-in 360ms var(--ease-out) 90ms both;
+}
+
+.knew-page .knew-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  font: 700 12px/1 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.knew-page .knew-back:hover {
+  background: var(--color-ink);
+  color: var(--color-label-text);
+  transform: translateY(-1px);
+}
+
+.knew-page .knew-back:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Pratinjau kartu indeks baru ---------- */
+
+.knew-page .knew-preview {
+  position: relative;
+  display: grid;
+  grid-area: preview;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+  animation: knew-preview-in 360ms var(--ease-out) both;
+}
+
+.knew-page .knew-preview::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  left: -2px;
+  height: 6px;
+  background: var(--color-accent-orange);
+  transform-origin: left center;
+  animation: knew-rule-in 400ms var(--ease-out) both;
+}
+
+.knew-page .knew-preview__kicker {
+  margin: 0;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.knew-page .knew-preview__title {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(22px, 3vw, 28px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-card {
+  min-width: 0;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  animation: knew-card-in 320ms var(--ease-out) 120ms both;
+}
+
+.knew-page .knew-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--color-ink);
+  background: linear-gradient(180deg, var(--color-indigo-900), var(--color-indigo-700));
+  color: var(--color-label-text);
+}
+
+.knew-page .knew-card__no {
+  color: var(--color-accent-yellow);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.knew-page .knew-card__badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-yellow);
+  color: var(--color-ink);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.knew-page .knew-card__body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.knew-page .knew-card__label {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink-soft);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.knew-page .knew-card__name {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(22px, 3vw, 28px)/1.05 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-card__placeholder {
+  color: var(--color-ink-soft);
+  font-style: italic;
+  text-transform: none;
+}
+
+.knew-page .knew-card__slug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  max-width: none;
+}
+
+.knew-page .knew-card__slug-label {
+  color: var(--color-ink-soft);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.knew-page .knew-card__slug-note {
+  padding: 3px 7px;
+  border: 1px dashed rgba(27, 27, 27, 0.3);
+  background: var(--color-paper-light);
+  color: var(--color-ink-soft);
+  font: 500 13px/1.3 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-card__note {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink-soft);
+  font: 400 14px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-card__note-empty {
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.knew-page .knew-preview__hint {
+  margin: 0;
+  max-width: none;
+  padding-left: 10px;
+  border-left: 3px solid var(--color-accent-orange);
+  color: var(--color-ink-soft);
+  font: 400 12px/1.45 var(--font-ui);
+}
+
+/* ---------- Lembar form entri baru ---------- */
+
+.knew-page .knew-sheet {
+  position: relative;
+  display: grid;
+  grid-area: sheet;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+  animation: knew-sheet-in 360ms var(--ease-out) 100ms both;
+}
+
+.knew-page .knew-sheet::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  left: -2px;
+  height: 6px;
+  background: var(--color-indigo-500);
+  transform-origin: left center;
+  animation: knew-rule-in 400ms var(--ease-out) 100ms both;
+}
+
+.knew-page .knew-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.knew-page .knew-sheet__kicker {
+  margin: 0 0 4px;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.knew-page .knew-sheet__title {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(24px, 3.4vw, 32px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-sheet__stamp {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 2px solid var(--color-indigo-700);
+  color: var(--color-indigo-700);
+  font: 700 11px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(2deg);
+}
+
+.knew-page .knew-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.knew-page .knew-field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.knew-page .knew-field--name {
+  animation: knew-field-in 280ms var(--ease-out) 40ms both;
+}
+
+.knew-page .knew-field--slug {
+  animation: knew-field-in 280ms var(--ease-out) 90ms both;
+}
+
+.knew-page .knew-field--description {
+  animation: knew-field-in 280ms var(--ease-out) 140ms both;
+}
+
+.knew-page .knew-field__label {
+  display: block;
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 700 12px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.knew-page .knew-field__help {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+  font: 400 12px/1.45 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-field__input,
+.knew-page .knew-field .knew-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid rgba(27, 27, 27, 0.45);
+  border-radius: var(--radius-label);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 500 15px/1.5 var(--font-ui);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.knew-page .knew-field__input:focus,
+.knew-page .knew-field .knew-field__input:focus {
+  border-color: var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.18);
+}
+
+.knew-page .knew-field__input:focus-visible,
+.knew-page .knew-field .knew-field__input:focus-visible {
+  outline: 3px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.knew-page .knew-field__input--textarea,
+.knew-page .knew-field .knew-field__input--textarea {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.knew-page .knew-slug {
+  display: inline-block;
+  justify-self: start;
+  margin: 0;
+  max-width: none;
+  padding: 4px 8px;
+  border: 1px dashed rgba(27, 27, 27, 0.35);
+  background: var(--color-paper);
+  color: var(--color-ink-soft);
+  font: 500 13px/1.35 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.knew-page .knew-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(27, 27, 27, 0.2);
+  animation: knew-field-in 280ms var(--ease-out) 190ms both;
+}
+
+.knew-page .knew-btn,
+.knew-page .knew-btn[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+  font: 700 13px/1 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.2);
+  overflow-wrap: anywhere;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+    transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.knew-page .knew-btn[type="submit"] {
+  min-height: 48px;
+}
+
+.knew-page .knew-btn:hover,
+.knew-page .knew-btn[type="submit"]:hover {
+  transform: translateY(-1px);
+}
+
+.knew-page .knew-btn:active,
+.knew-page .knew-btn[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+.knew-page .knew-btn.knew-btn--ghost,
+.knew-page .knew-btn.knew-btn--ghost[type="submit"] {
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.knew-page .knew-btn.knew-btn--ghost:hover,
+.knew-page .knew-btn.knew-btn--ghost[type="submit"]:hover {
+  background: rgba(27, 27, 27, 0.08);
+}
+
+.knew-page .knew-btn.knew-btn--primary,
+.knew-page .knew-btn.knew-btn--primary[type="submit"] {
+  background: var(--color-accent-orange);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.2);
+}
+
+.knew-page .knew-btn.knew-btn--primary:hover,
+.knew-page .knew-btn.knew-btn--primary[type="submit"]:hover {
+  background: var(--color-accent-yellow);
+}
+
+/* ---------- Alert validasi ---------- */
+
+.knew-page .knew-alert {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent-red);
+  background: var(--color-paper-light);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  animation: knew-field-in 240ms var(--ease-out) both;
+}
+
+.knew-page .knew-alert__title {
+  display: block;
+  margin: 0 0 6px;
+  max-width: none;
+  color: var(--color-ink);
+  font: 700 13px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.knew-page .knew-alert__list {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--color-ink);
+  font: 500 14px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Keyframe ---------- */
+
+@keyframes knew-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes knew-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes knew-rule-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes knew-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes knew-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-0.8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes knew-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes knew-field-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsif ---------- */
+
+@media (min-width: 1024px) {
+  .knew-page .knew-layout {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    grid-template-areas: "preview sheet";
+    gap: 22px;
+  }
+
+  .knew-page .knew-preview {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+
+  .knew-page .knew-sheet {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .knew-page .knew-field__input,
+  .knew-page .knew-field .knew-field__input {
+    font-size: 16px;
+  }
+
+  .knew-page .knew-preview,
+  .knew-page .knew-sheet {
+    padding: 14px;
+  }
+
+  .knew-page .knew-head__side {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .knew-page .knew-form__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .knew-page .knew-btn,
+  .knew-page .knew-btn[type="submit"] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .knew-page {
+    gap: 14px;
+  }
+
+  .knew-page .knew-card__body {
+    padding: 12px;
+  }
+
+  .knew-page .knew-preview,
+  .knew-page .knew-sheet {
+    box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  }
+
+  .knew-page .knew-sheet__head {
+    align-items: flex-start;
+  }
+
+  .knew-page .knew-meta {
+    gap: 3px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knew-page .knew-head,
+  .knew-page .knew-stamp,
+  .knew-page .knew-preview,
+  .knew-page .knew-preview::before,
+  .knew-page .knew-card,
+  .knew-page .knew-sheet,
+  .knew-page .knew-sheet::before,
+  .knew-page .knew-field,
+  .knew-page .knew-field__input,
+  .knew-page .knew-form__actions,
+  .knew-page .knew-alert,
+  .knew-page .knew-btn,
+  .knew-page .knew-back {
+    animation: none;
+    transition: none;
+  }
+
+  .knew-page .knew-btn:hover,
+  .knew-page .knew-btn:active,
+  .knew-page .knew-btn[type="submit"]:hover,
+  .knew-page .knew-btn[type="submit"]:active,
+  .knew-page .knew-back:hover,
+  .knew-page .knew-back:active {
+    transform: none;
+  }
+}

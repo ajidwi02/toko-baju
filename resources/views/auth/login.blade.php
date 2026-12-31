@@ -1,56 +1,122 @@
-<x-guest-layout>
-    <x-auth-card>
-        <x-slot name="logo">
-            <a href="/">
-                <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-            </a>
-        </x-slot>
+@extends('layouts.auth-login')
 
-        <!-- Session Status -->
-        <x-auth-session-status class="mb-4" :status="session('status')" />
+@section('title', 'Masuk — Toko Baju Online')
 
-        <!-- Validation Errors -->
-        <x-auth-validation-errors class="mb-4" :errors="$errors" />
-
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
-
-            <!-- Email Address -->
-            <div>
-                <x-label for="email" :value="__('Email')" />
-
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
+@section('content')
+    <section class="auth-frame" aria-labelledby="auth-title">
+        <div class="auth-poster grain">
+            <div class="auth-poster__head">
+                <span class="auth-poster__brand">Toko Baju</span>
+                <span class="auth-poster__edition">Katalog cetak</span>
             </div>
 
-            <!-- Password -->
-            <div class="mt-4">
-                <x-label for="password" :value="__('Password')" />
-
-                <x-input id="password" class="block mt-1 w-full"
-                                type="password"
-                                name="password"
-                                required autocomplete="current-password" />
+            <div class="auth-poster__art">
+                @include('products._tee', ['tone' => 'yellow', 'class' => 'auth-poster__tee'])
             </div>
 
-            <!-- Remember Me -->
-            <div class="block mt-4">
-                <label for="remember_me" class="inline-flex items-center">
-                    <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" name="remember">
-                    <span class="ml-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-                </label>
+            <div class="auth-poster__ticket">
+                <p class="auth-poster__title">Kembali ke etalase.</p>
             </div>
 
-            <div class="flex items-center justify-end mt-4">
-                @if (Route::has('password.request'))
-                    <a class="underline text-sm text-gray-600 hover:text-gray-900" href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
-                    </a>
+            <p class="auth-poster__copy">
+                Masuk untuk melanjutkan belanja, memeriksa pesanan, dan menyimpan isi keranjang.
+            </p>
+
+            <div class="auth-poster__foot">
+                <span>Katalog cetak edisi web</span>
+                <a class="auth-back" href="{{ route('home') }}">Kembali ke beranda</a>
+            </div>
+        </div>
+
+        <div class="auth-slip">
+            <div class="auth-slip__head">
+                <span class="auth-slip__kicker">Nota masuk</span>
+                <span class="auth-slip__brand">Toko Baju</span>
+            </div>
+
+            <div class="auth-slip__body">
+                <h1 id="auth-title" class="auth-title">Masuk ke akun</h1>
+                <p class="auth-subtitle">Gunakan email dan kata sandi akun Anda.</p>
+
+                @if (session('status'))
+                    <div class="auth-alert auth-alert--success" role="status">
+                        {{ session('status') }}
+                    </div>
                 @endif
 
-                <x-button class="ml-3">
-                    {{ __('Log in') }}
-                </x-button>
+                @if ($errors->any())
+                    <div class="auth-alert" role="alert">
+                        <p class="auth-alert__title">Periksa kembali isian Anda.</p>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form id="auth-form" class="auth-form" method="POST" action="{{ route('login') }}" data-auth-form>
+                    @csrf
+
+                    @php $emailInvalid = $errors->has('email'); @endphp
+
+                    <div class="auth-field">
+                        <label class="auth-field__label" for="email">Email</label>
+                        <input class="auth-field__input"
+                               id="email"
+                               name="email"
+                               type="email"
+                               value="{{ old('email') }}"
+                               required
+                               autofocus
+                               autocomplete="email"
+                               @if ($emailInvalid) aria-invalid="true" aria-describedby="email-error" @endif>
+                        @error('email')
+                            <p class="auth-field__error" id="email-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    @php $passwordInvalid = $errors->has('password'); @endphp
+
+                    <div class="auth-field">
+                        <label class="auth-field__label" for="password">Kata sandi</label>
+                        <div class="auth-field__control">
+                            <input class="auth-field__input"
+                                   id="password"
+                                   name="password"
+                                   type="password"
+                                   required
+                                   autocomplete="current-password"
+                                   @if ($passwordInvalid) aria-invalid="true" aria-describedby="password-error" @endif>
+                            <button class="auth-field__reveal"
+                                    type="button"
+                                    data-password-toggle
+                                    aria-controls="password"
+                                    aria-pressed="false"
+                                    aria-label="Tampilkan kata sandi">Lihat</button>
+                        </div>
+                        @error('password')
+                            <p class="auth-field__error" id="password-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <label class="auth-check" for="remember">
+                        <input id="remember" name="remember" type="checkbox">
+                        <span>Ingat saya</span>
+                    </label>
+
+                    <div class="auth-actions">
+                        <button class="auth-submit" type="submit" data-submit>Masuk</button>
+                    </div>
+                </form>
+
+                <div class="auth-links">
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}">Lupa kata sandi?</a>
+                    @endif
+                    <a href="{{ route('register') }}">Belum punya akun? Daftar</a>
+                </div>
             </div>
-        </form>
-    </x-auth-card>
-</x-guest-layout>
+        </div>
+    </section>
+@endsection

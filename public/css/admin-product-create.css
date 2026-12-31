@@ -1,0 +1,976 @@
+/* ============================================================
+   admin-product-create.css - Kartu Stok Baru
+   Dimuat hanya oleh resources/views/admin/products/create.blade.php.
+   Semua selector berawalan .pcreate- agar tidak bocor ke halaman lain.
+   ============================================================ */
+
+/* ---------- Halaman dan layout ---------- */
+
+.pcreate-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.pcreate-page > .notice {
+  margin: 0;
+}
+
+.pcreate-page .pcreate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "sheet"
+    "preview";
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* ---------- Header halaman ---------- */
+
+.pcreate-page .pcreate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--color-ink);
+  animation: pcreate-head-in 340ms var(--ease-out) both;
+}
+
+.pcreate-page .pcreate-head__copy {
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-kicker {
+  margin: 0 0 5px;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.pcreate-page .pcreate-title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(34px, 6vw, 48px)/0.92 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 8px 0 0;
+  max-width: 68ch;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.4 var(--font-ui);
+}
+
+.pcreate-page .pcreate-meta__card {
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pcreate-page .pcreate-meta__name {
+  color: var(--color-ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-meta__sep {
+  color: var(--color-accent-orange);
+  font-weight: 700;
+}
+
+.pcreate-page .pcreate-head__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-stamp {
+  display: inline-grid;
+  place-items: center;
+  padding: 7px 12px;
+  border: 2px solid var(--color-accent-red);
+  outline: 1px solid var(--color-accent-red);
+  outline-offset: -5px;
+  color: var(--color-accent-red);
+  font: 800 15px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+  animation: pcreate-stamp-in 360ms var(--ease-out) 90ms both;
+}
+
+.pcreate-page .pcreate-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  font: 700 12px/1 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.pcreate-page .pcreate-back:hover {
+  background: var(--color-ink);
+  color: var(--color-label-text);
+  transform: translateY(-1px);
+}
+
+.pcreate-page .pcreate-back:active {
+  transform: translateY(1px);
+}
+
+.pcreate-page .pcreate-back:focus-visible {
+  outline: 3px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Blok bantuan dan alert validasi ---------- */
+
+.pcreate-page .pcreate-guide {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px dashed var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  animation: pcreate-field-in 240ms var(--ease-out) both;
+}
+
+.pcreate-page .pcreate-guide__title {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 700 14px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pcreate-page .pcreate-guide__text {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+  font: 400 13px/1.45 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-alert {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent-red);
+  background: var(--color-paper-light);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  animation: pcreate-field-in 240ms var(--ease-out) both;
+}
+
+.pcreate-page .pcreate-alert__title {
+  display: block;
+  margin: 0 0 6px;
+  max-width: none;
+  color: var(--color-ink);
+  font: 700 13px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pcreate-page .pcreate-alert__list {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--color-ink);
+  font: 500 14px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Pratinjau kartu stok baru ---------- */
+
+.pcreate-page .pcreate-preview {
+  position: relative;
+  display: grid;
+  grid-area: preview;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+  animation: pcreate-preview-in 360ms var(--ease-out) both;
+}
+
+.pcreate-page .pcreate-preview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--color-accent-orange);
+  transform-origin: left center;
+  animation: pcreate-rule-in 400ms var(--ease-out) both;
+}
+
+.pcreate-page .pcreate-preview__kicker {
+  margin: 0;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.pcreate-page .pcreate-preview__title {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(22px, 3vw, 28px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-card {
+  min-width: 0;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  animation: pcreate-card-in 320ms var(--ease-out) 120ms both;
+}
+
+.pcreate-page .pcreate-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--color-ink);
+  background: linear-gradient(180deg, var(--color-indigo-900), var(--color-indigo-700));
+  color: var(--color-label-text);
+}
+
+.pcreate-page .pcreate-card__no {
+  color: var(--color-accent-yellow);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pcreate-page .pcreate-card__badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-yellow);
+  color: var(--color-ink);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pcreate-page .pcreate-card__body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+}
+
+.pcreate-page .pcreate-card__label {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink-soft);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pcreate-page .pcreate-card__name {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(22px, 3vw, 28px)/1.05 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-card__placeholder {
+  color: var(--color-ink-soft);
+  font-style: italic;
+  text-transform: none;
+}
+
+.pcreate-page .pcreate-card__category {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 600 14px/1.4 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-card__price {
+  margin: 0;
+  max-width: none;
+  padding: 8px 10px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-accent-yellow);
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.18);
+  color: var(--color-ink);
+  font: 800 clamp(22px, 3.2vw, 30px)/1 var(--font-display);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-width: 0;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(27, 27, 27, 0.3);
+  border-bottom: 1px dashed rgba(27, 27, 27, 0.3);
+}
+
+.pcreate-page .pcreate-card__meta-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-card__meta-label {
+  color: var(--color-ink-soft);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pcreate-page .pcreate-card__meta-value {
+  color: var(--color-ink);
+  font: 700 13px/1.2 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-card__status {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font: 700 10px/1.2 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pcreate-page .pcreate-card__status--active {
+  background: var(--color-accent-green);
+  color: var(--color-label-text);
+}
+
+.pcreate-page .pcreate-card__status--inactive {
+  background: var(--color-silver);
+  color: var(--color-ink);
+}
+
+.pcreate-page .pcreate-card__slug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-card__slug-label {
+  color: var(--color-ink-soft);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pcreate-page .pcreate-card__slug-note {
+  padding: 3px 7px;
+  border: 1px dashed rgba(27, 27, 27, 0.3);
+  background: var(--color-paper-light);
+  color: var(--color-ink-soft);
+  font: 500 13px/1.3 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-card__note {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink-soft);
+  font: 400 14px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-card__note-empty {
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.pcreate-page .pcreate-preview__hint {
+  margin: 0;
+  max-width: none;
+  padding-left: 10px;
+  border-left: 3px solid var(--color-accent-orange);
+  color: var(--color-ink-soft);
+  font: 400 12px/1.45 var(--font-ui);
+}
+
+/* ---------- Lembar form produk baru ---------- */
+
+.pcreate-page .pcreate-sheet {
+  position: relative;
+  display: grid;
+  grid-area: sheet;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+  animation: pcreate-sheet-in 360ms var(--ease-out) 100ms both;
+}
+
+.pcreate-page .pcreate-sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--color-indigo-500);
+  transform-origin: left center;
+  animation: pcreate-rule-in 400ms var(--ease-out) 100ms both;
+}
+
+.pcreate-page .pcreate-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.pcreate-page .pcreate-sheet__kicker {
+  margin: 0 0 4px;
+  max-width: none;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.pcreate-page .pcreate-sheet__title {
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 800 clamp(24px, 3.4vw, 32px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-sheet__stamp {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 2px solid var(--color-indigo-700);
+  color: var(--color-indigo-700);
+  font: 700 11px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(2deg);
+}
+
+.pcreate-page .pcreate-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 16px;
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-field--full {
+  grid-column: 1 / -1;
+}
+
+.pcreate-page .pcreate-field__label {
+  display: block;
+  margin: 0;
+  max-width: none;
+  color: var(--color-ink);
+  font: 700 12px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-field__help {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+  font: 400 12px/1.45 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-input,
+.pcreate-page .pcreate-field .pcreate-input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid rgba(27, 27, 27, 0.45);
+  border-radius: var(--radius-label);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 500 15px/1.5 var(--font-ui);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.pcreate-page .pcreate-input:focus,
+.pcreate-page .pcreate-field .pcreate-input:focus {
+  border-color: var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.18);
+}
+
+.pcreate-page .pcreate-input:focus-visible,
+.pcreate-page .pcreate-field .pcreate-input:focus-visible {
+  outline: 3px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.pcreate-page .pcreate-input.pcreate-textarea,
+.pcreate-page .pcreate-field .pcreate-input.pcreate-textarea {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.pcreate-page .pcreate-field--check {
+  align-content: start;
+}
+
+.pcreate-page .pcreate-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid rgba(27, 27, 27, 0.45);
+  border-radius: var(--radius-label);
+  background: var(--color-paper);
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.pcreate-page .pcreate-check:hover {
+  border-color: var(--color-ink);
+}
+
+.pcreate-page .pcreate-check:focus-within {
+  border-color: var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.18);
+}
+
+.pcreate-page .pcreate-check__input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-indigo-700);
+}
+
+.pcreate-page .pcreate-check__input:focus-visible {
+  outline: 3px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.pcreate-page .pcreate-check__text {
+  color: var(--color-ink);
+  font: 500 14px/1.35 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(27, 27, 27, 0.2);
+  animation: pcreate-field-in 280ms var(--ease-out) 180ms both;
+}
+
+.pcreate-page .pcreate-flow {
+  flex: 1 1 220px;
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+  font: 400 12px/1.45 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pcreate-page .pcreate-form__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pcreate-page .pcreate-btn,
+.pcreate-page .pcreate-btn[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+  font: 700 13px/1 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.2);
+  overflow-wrap: anywhere;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+    transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.pcreate-page .pcreate-btn[type="submit"] {
+  min-height: 48px;
+}
+
+.pcreate-page .pcreate-btn:hover,
+.pcreate-page .pcreate-btn[type="submit"]:hover {
+  transform: translateY(-1px);
+}
+
+.pcreate-page .pcreate-btn:active,
+.pcreate-page .pcreate-btn[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+.pcreate-page .pcreate-btn:focus-visible,
+.pcreate-page .pcreate-btn[type="submit"]:focus-visible {
+  outline: 3px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.pcreate-page .pcreate-btn.pcreate-btn--ghost,
+.pcreate-page .pcreate-btn.pcreate-btn--ghost[type="submit"] {
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.pcreate-page .pcreate-btn.pcreate-btn--ghost:hover,
+.pcreate-page .pcreate-btn.pcreate-btn--ghost[type="submit"]:hover {
+  background: rgba(27, 27, 27, 0.08);
+}
+
+.pcreate-page .pcreate-btn.pcreate-btn--primary,
+.pcreate-page .pcreate-btn.pcreate-btn--primary[type="submit"] {
+  background: var(--color-accent-orange);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.2);
+}
+
+.pcreate-page .pcreate-btn.pcreate-btn--primary:hover,
+.pcreate-page .pcreate-btn.pcreate-btn--primary[type="submit"]:hover {
+  background: var(--color-accent-yellow);
+}
+
+/* ---------- Stagger animasi field ---------- */
+
+.pcreate-page .pcreate-grid .pcreate-field:nth-child(1) {
+  animation: pcreate-field-in 280ms var(--ease-out) 0ms both;
+}
+
+.pcreate-page .pcreate-grid .pcreate-field:nth-child(2) {
+  animation: pcreate-field-in 280ms var(--ease-out) 30ms both;
+}
+
+.pcreate-page .pcreate-grid .pcreate-field:nth-child(3) {
+  animation: pcreate-field-in 280ms var(--ease-out) 60ms both;
+}
+
+.pcreate-page .pcreate-grid .pcreate-field:nth-child(4) {
+  animation: pcreate-field-in 280ms var(--ease-out) 90ms both;
+}
+
+.pcreate-page .pcreate-grid .pcreate-field:nth-child(5) {
+  animation: pcreate-field-in 280ms var(--ease-out) 120ms both;
+}
+
+.pcreate-page .pcreate-grid .pcreate-field:nth-child(6) {
+  animation: pcreate-field-in 280ms var(--ease-out) 150ms both;
+}
+
+/* ---------- Keyframe ---------- */
+
+@keyframes pcreate-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pcreate-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes pcreate-rule-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pcreate-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pcreate-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-0.8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes pcreate-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pcreate-field-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsif ---------- */
+
+@media (min-width: 1024px) {
+  .pcreate-page .pcreate-layout {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    grid-template-areas: "preview sheet";
+    gap: 22px;
+  }
+
+  .pcreate-page .pcreate-preview {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+
+  .pcreate-page .pcreate-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .pcreate-page .pcreate-sheet {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pcreate-page .pcreate-input,
+  .pcreate-page .pcreate-field .pcreate-input {
+    font-size: 16px;
+  }
+
+  .pcreate-page .pcreate-preview,
+  .pcreate-page .pcreate-sheet {
+    padding: 14px;
+  }
+
+  .pcreate-page .pcreate-head__side {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pcreate-page .pcreate-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pcreate-page .pcreate-form__buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .pcreate-page .pcreate-btn,
+  .pcreate-page .pcreate-btn[type="submit"] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .pcreate-page {
+    gap: 14px;
+  }
+
+  .pcreate-page .pcreate-grid {
+    gap: 12px;
+  }
+
+  .pcreate-page .pcreate-card__body {
+    padding: 12px;
+  }
+
+  .pcreate-page .pcreate-preview,
+  .pcreate-page .pcreate-sheet {
+    box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  }
+
+  .pcreate-page .pcreate-sheet__head {
+    align-items: flex-start;
+  }
+
+  .pcreate-page .pcreate-head__side {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pcreate-page .pcreate-meta {
+    gap: 3px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcreate-page .pcreate-head,
+  .pcreate-page .pcreate-stamp,
+  .pcreate-page .pcreate-preview,
+  .pcreate-page .pcreate-preview::before,
+  .pcreate-page .pcreate-card,
+  .pcreate-page .pcreate-sheet,
+  .pcreate-page .pcreate-sheet::before,
+  .pcreate-page .pcreate-field,
+  .pcreate-page .pcreate-input,
+  .pcreate-page .pcreate-check,
+  .pcreate-page .pcreate-check__input,
+  .pcreate-page .pcreate-form__actions,
+  .pcreate-page .pcreate-alert,
+  .pcreate-page .pcreate-guide,
+  .pcreate-page .pcreate-btn,
+  .pcreate-page .pcreate-back {
+    animation: none;
+    transition: none;
+  }
+
+  .pcreate-page .pcreate-btn:hover,
+  .pcreate-page .pcreate-btn:active,
+  .pcreate-page .pcreate-btn[type="submit"]:hover,
+  .pcreate-page .pcreate-btn[type="submit"]:active,
+  .pcreate-page .pcreate-back:hover,
+  .pcreate-page .pcreate-back:active {
+    transform: none;
+  }
+}

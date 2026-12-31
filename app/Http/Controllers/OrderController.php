@@ -11,8 +11,9 @@ class OrderController extends Controller
     public function index(Request $request)
     {
         $orders = $request->user()->orders()
-            ->with(['items'])
+            ->with(['items.product.primaryImage'])
             ->latest()
+            ->latest('id')
             ->paginate(10);
 
         return view('orders.index', compact('orders'));
@@ -21,7 +22,7 @@ class OrderController extends Controller
     public function show(Request $request, $orderNumber)
     {
         $order = $request->user()->orders()
-            ->with(['items', 'payments'])
+            ->with(['items.product.primaryImage'])
             ->where('order_number', $orderNumber)
             ->firstOrFail();
 

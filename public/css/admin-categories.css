@@ -1,0 +1,929 @@
+/* ============================================================
+   admin-categories.css - Buku Indeks Toko (halaman kategori admin)
+   Dimuat hanya oleh resources/views/admin/categories/index.blade.php.
+   Semua selector berawalan .indeks- agar tidak bocor ke halaman lain.
+   ============================================================ */
+
+/* ---------- Header halaman ---------- */
+
+.indeks-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  min-width: 0;
+  animation: indeks-head-in 360ms var(--ease-out) both;
+}
+
+.indeks-head__copy {
+  min-width: 0;
+}
+
+.indeks-kicker {
+  margin: 0 0 5px;
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.indeks-head .indeks-title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(34px, 6vw, 48px)/0.92 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.indeks-meta {
+  margin: 8px 0 0;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.35 var(--font-ui);
+}
+
+.indeks-head__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.indeks-head .indeks-stamp {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  padding: 7px 12px;
+  border: 2px solid var(--color-accent-red);
+  outline: 1px solid var(--color-accent-red);
+  outline-offset: -5px;
+  background: transparent;
+  color: var(--color-accent-red);
+  font: 800 17px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transform: rotate(-3deg);
+  animation: indeks-stamp-in 380ms var(--ease-out) 90ms both;
+}
+
+/* ---------- Halaman, tombol, alert ---------- */
+
+.indeks-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.indeks-page > .notice {
+  margin: 0;
+}
+
+.indeks-alert {
+  padding: 12px 16px;
+  border: 2px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent-red);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.12);
+}
+
+.indeks-alert__title {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--color-ink);
+  font: 700 13px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.indeks-alert__list {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--color-ink);
+  font: 500 14px/1.45 var(--font-ui);
+}
+
+.indeks-btn,
+.indeks-page .indeks-btn,
+.indeks-page .indeks-btn[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+  font: 700 12px/1 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.2);
+  transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.indeks-btn:hover,
+.indeks-page .indeks-btn:hover,
+.indeks-page .indeks-btn[type="submit"]:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.indeks-btn:active,
+.indeks-page .indeks-btn:active,
+.indeks-page .indeks-btn[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+.indeks-btn.indeks-btn--accent,
+.indeks-head .indeks-btn--accent,
+.indeks-page .indeks-btn--accent,
+.indeks-page .indeks-btn--accent[type="submit"] {
+  background: var(--color-accent-orange);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.indeks-btn.indeks-btn--ink,
+.indeks-page .indeks-btn--ink,
+.indeks-page .indeks-btn--ink[type="submit"] {
+  background: var(--color-ink);
+  color: var(--color-label-text);
+  border-color: var(--color-ink);
+}
+
+.indeks-btn.indeks-btn--ghost,
+.indeks-page .indeks-btn--ghost,
+.indeks-page .indeks-btn--ghost[type="submit"] {
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+
+.indeks-btn.indeks-btn--danger,
+.indeks-page .indeks-btn--danger,
+.indeks-page .indeks-btn--danger[type="submit"] {
+  background: var(--color-accent-red);
+  color: var(--color-label-text);
+  border-color: var(--color-ink);
+}
+
+/* ---------- Drawer indeks ---------- */
+
+.indeks-drawer {
+  position: relative;
+  min-width: 0;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+}
+
+.indeks-drawer::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  left: -2px;
+  height: 5px;
+  background: var(--color-accent-orange);
+  transform-origin: left center;
+  animation: indeks-rule-in 400ms var(--ease-out) 80ms both;
+}
+
+.indeks-drawer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 16px;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.indeks-drawer__heading {
+  min-width: 0;
+}
+
+.indeks-drawer__kicker {
+  margin: 0 0 4px;
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.indeks-drawer .indeks-drawer__title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 24px/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.indeks-drawer__meta {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 700 11px/1.3 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.indeks-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  list-style: none;
+}
+
+/* ---------- Kartu indeks ---------- */
+
+.indeks-item {
+  min-width: 0;
+  animation: indeks-card-in 320ms var(--ease-out) both;
+}
+
+.indeks-item:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.indeks-item:nth-child(2) {
+  animation-delay: 75ms;
+}
+
+.indeks-item:nth-child(3) {
+  animation-delay: 110ms;
+}
+
+.indeks-item:nth-child(4) {
+  animation-delay: 145ms;
+}
+
+.indeks-item:nth-child(5) {
+  animation-delay: 180ms;
+}
+
+.indeks-item:nth-child(6) {
+  animation-delay: 215ms;
+}
+
+.indeks-item:nth-child(7) {
+  animation-delay: 250ms;
+}
+
+.indeks-item:nth-child(8) {
+  animation-delay: 285ms;
+}
+
+.indeks-item:nth-child(9) {
+  animation-delay: 320ms;
+}
+
+.indeks-item:nth-child(10) {
+  animation-delay: 355ms;
+}
+
+.indeks-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  min-width: 0;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.indeks-card:hover {
+  transform: translateY(-3px) rotate(-0.35deg);
+  box-shadow: 7px 8px 0 rgba(27, 27, 27, 0.2);
+}
+
+.indeks-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--color-ink);
+  background: linear-gradient(180deg, var(--color-indigo-900), var(--color-indigo-700));
+  color: var(--color-label-text);
+}
+
+.indeks-card__no {
+  color: var(--color-accent-yellow);
+  font: 700 11px/1.2 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}
+
+.indeks-card__count {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 5px 9px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-accent-yellow);
+  color: var(--color-ink);
+}
+
+.indeks-card__count-label {
+  font: 700 9px/1.1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.indeks-card__count-value {
+  font: 800 18px/1 var(--font-display);
+}
+
+.indeks-card__body {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 18px;
+}
+
+.indeks-card .indeks-card__name {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(24px, 3vw, 30px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.indeks-card__slug {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+.indeks-card__slug-label {
+  color: var(--color-accent-red);
+  font: 700 9px/1.2 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.indeks-card__slug-value {
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px dashed rgba(27, 27, 27, 0.3);
+  background: var(--color-paper);
+  color: var(--color-ink-soft);
+  font: 600 13px/1.3 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.indeks-card__note {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 500 14px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.indeks-card__note-empty {
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.indeks-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 12px 14px;
+  border-top: 1px dashed rgba(27, 27, 27, 0.18);
+  background: rgba(27, 27, 27, 0.04);
+}
+
+.indeks-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.indeks-page .indeks-action,
+.indeks-page .indeks-action[type="submit"] {
+  display: inline-flex;
+  flex: 1 1 110px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  font: 700 12px/1 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out), border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.indeks-page .indeks-action:hover,
+.indeks-page .indeks-action[type="submit"]:hover {
+  transform: translateY(-1px);
+}
+
+.indeks-page .indeks-action:active,
+.indeks-page .indeks-action[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+.indeks-page .indeks-action--edit,
+.indeks-page .indeks-action--edit[type="submit"] {
+  border-color: var(--color-indigo-900);
+  color: var(--color-indigo-900);
+}
+
+.indeks-page .indeks-action--edit:hover,
+.indeks-page .indeks-action--edit[type="submit"]:hover {
+  background: var(--color-indigo-900);
+  color: var(--color-label-text);
+}
+
+.indeks-page .indeks-action--danger,
+.indeks-page .indeks-action--danger[type="submit"] {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+.indeks-page .indeks-action--danger:hover,
+.indeks-page .indeks-action--danger[type="submit"]:hover {
+  background: var(--color-accent-red);
+  color: var(--color-label-text);
+}
+
+.indeks-page .indeks-delete-form {
+  display: flex;
+  flex: 1 1 110px;
+  min-width: 0;
+  margin: 0;
+}
+
+.indeks-page .indeks-delete-form .indeks-action {
+  width: 100%;
+}
+
+/* ---------- Empty state ---------- */
+
+.indeks-empty {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(28px, 6vw, 56px) 20px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  text-align: center;
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+}
+
+.indeks-empty::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--color-accent-orange);
+}
+
+.indeks-empty__kicker {
+  margin: 0;
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.indeks-empty .indeks-empty__title {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(24px, 4vw, 34px)/1.05 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.indeks-empty .indeks-empty__text {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 500 14px/1.5 var(--font-ui);
+}
+
+/* ---------- Pagination ---------- */
+
+.indeks-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  min-width: 0;
+  animation: indeks-pager-in 280ms var(--ease-out) 130ms both;
+}
+
+.indeks-pager__info {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 700 11px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.indeks-pager__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indeks-pager__list > li {
+  margin: 0;
+  padding: 0;
+}
+
+.indeks-pager__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  font: 700 12px/1 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.indeks-pager__link[href] {
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.indeks-pager__link[href]:hover {
+  background: var(--color-accent-yellow);
+}
+
+.indeks-pager__link.is-current {
+  background: var(--color-indigo-900);
+  color: var(--color-label-text);
+}
+
+.indeks-pager__link.is-disabled {
+  border-color: rgba(27, 27, 27, 0.25);
+  background: rgba(27, 27, 27, 0.04);
+  color: var(--color-ink-soft);
+}
+
+.indeks-pager__ellipsis {
+  min-width: 24px;
+  border-color: transparent;
+  background: transparent;
+}
+
+/* ---------- Dialog konfirmasi ---------- */
+
+.indeks-page .indeks-dialog {
+  width: min(92vw, 460px);
+  max-width: 460px;
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: 8px 8px 0 rgba(27, 27, 27, 0.3);
+  overflow-y: auto;
+}
+
+.indeks-page .indeks-dialog:not([open]) {
+  display: none;
+}
+
+.indeks-page .indeks-dialog[open] {
+  animation: indeks-dialog-in 220ms var(--ease-out) both;
+}
+
+.indeks-page .indeks-dialog::backdrop {
+  background: rgba(27, 27, 27, 0.58);
+  animation: indeks-backdrop-in 200ms var(--ease-out) both;
+}
+
+.indeks-page .indeks-dialog__panel {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border-top: 6px solid var(--color-accent-orange);
+  background: var(--color-paper-light);
+}
+
+.indeks-dialog__kicker {
+  margin: 0;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.indeks-page .indeks-dialog__title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 28px/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.indeks-dialog__text {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 500 14px/1.5 var(--font-ui);
+}
+
+.indeks-dialog__text strong {
+  color: var(--color-ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.indeks-dialog__hint {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--color-accent-orange);
+  color: var(--color-ink-soft);
+  font: 500 12px/1.45 var(--font-ui);
+}
+
+.indeks-page .indeks-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes indeks-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes indeks-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes indeks-rule-in {
+  from {
+    opacity: 0.3;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes indeks-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes indeks-pager-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes indeks-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes indeks-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Responsif ---------- */
+
+@media (min-width: 760px) {
+  .indeks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .indeks-grid {
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .indeks-card__body {
+    padding: 18px 22px;
+  }
+
+  .indeks-drawer__head {
+    padding: 18px 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .indeks-head__side {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .indeks-head .indeks-btn {
+    flex: 1 1 180px;
+  }
+
+  .indeks-grid {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .indeks-pager {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .indeks-pager__list {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .indeks-page {
+    gap: 14px;
+  }
+
+  .indeks-card__top {
+    padding: 10px 12px;
+  }
+
+  .indeks-card__body {
+    padding: 12px 14px;
+  }
+
+  .indeks-card__foot {
+    padding: 10px 12px;
+  }
+
+  .indeks-card__count {
+    padding: 4px 7px;
+  }
+
+  .indeks-card .indeks-card__name {
+    font-size: 24px;
+  }
+
+  .indeks-page .indeks-dialog {
+    width: calc(100vw - 24px);
+    max-width: none;
+  }
+
+  .indeks-page .indeks-dialog__panel {
+    padding: 16px;
+  }
+
+  .indeks-page .indeks-dialog__title {
+    font-size: 24px;
+  }
+
+  .indeks-page .indeks-dialog__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .indeks-page .indeks-dialog__actions .indeks-btn,
+  .indeks-page .indeks-dialog__actions .indeks-btn[type="submit"] {
+    width: 100%;
+  }
+
+  .indeks-page .indeks-action {
+    min-height: 44px;
+  }
+
+  .indeks-pager__link {
+    min-width: 38px;
+    min-height: 40px;
+    padding: 5px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indeks-head,
+  .indeks-head .indeks-stamp,
+  .indeks-drawer::before,
+  .indeks-item,
+  .indeks-card,
+  .indeks-pager,
+  .indeks-page .indeks-dialog[open],
+  .indeks-page .indeks-dialog::backdrop,
+  .indeks-btn,
+  .indeks-page .indeks-btn,
+  .indeks-page .indeks-btn[type="submit"],
+  .indeks-page .indeks-action,
+  .indeks-page .indeks-action[type="submit"],
+  .indeks-pager__link[href] {
+    animation: none;
+    transition: none;
+  }
+
+  .indeks-card,
+  .indeks-card:hover,
+  .indeks-btn:hover,
+  .indeks-page .indeks-btn:hover,
+  .indeks-page .indeks-btn[type="submit"]:hover,
+  .indeks-btn:active,
+  .indeks-page .indeks-btn:active,
+  .indeks-page .indeks-btn[type="submit"]:active,
+  .indeks-page .indeks-action:hover,
+  .indeks-page .indeks-action[type="submit"]:hover,
+  .indeks-page .indeks-action:active,
+  .indeks-page .indeks-action[type="submit"]:active {
+    transform: none;
+  }
+}

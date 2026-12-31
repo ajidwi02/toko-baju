@@ -1,0 +1,1298 @@
+.pform-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.pform-page .pform-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--color-ink);
+  animation: pform-head-in 360ms var(--ease-out) both;
+}
+
+.pform-page .pform-head__copy {
+  min-width: 0;
+}
+
+.pform-page .pform-kicker {
+  margin: 0 0 6px;
+  color: var(--color-accent-red);
+  font: 700 11px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.pform-page .pform-title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(36px, 6vw, 52px)/0.92 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pform-page .pform-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  max-width: 68ch;
+  margin: 10px 0 0;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.35 var(--font-ui);
+}
+
+.pform-page .pform-meta__name {
+  color: var(--color-ink);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pform-page .pform-meta__sep {
+  color: var(--color-accent-orange);
+  font-weight: 700;
+}
+
+.pform-page .pform-head__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.pform-page .pform-stamp {
+  display: inline-grid;
+  place-items: center;
+  padding: 7px 12px;
+  border: 2px solid var(--color-accent-red);
+  outline: 1px solid var(--color-accent-red);
+  outline-offset: -5px;
+  color: var(--color-accent-red);
+  font: 800 15px/1 var(--font-slab);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  animation: pform-stamp-in 420ms var(--ease-out) 120ms both;
+}
+
+.pform-page .pform-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-label);
+  color: var(--color-ink);
+  font: 700 12px/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.pform-page .pform-back:hover {
+  border-color: var(--color-ink);
+  background: var(--color-paper-light);
+}
+
+.pform-page .notice {
+  margin: 0;
+}
+
+.pform-page .pform-alert {
+  padding: 12px 16px;
+  border: 2px solid var(--color-ink);
+  border-left: 8px solid var(--color-accent-red);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.12);
+}
+
+.pform-page .pform-alert__title {
+  margin: 0 0 6px;
+  font: 700 13px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pform-page .pform-alert__list {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  font: 500 14px/1.45 var(--font-ui);
+}
+
+.pform-page .pform-layout {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.pform-page .pform-index {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+  box-shadow: 5px 5px 0 rgba(27, 27, 27, 0.16);
+}
+
+.pform-page .pform-index__title {
+  margin: 0;
+  color: var(--color-accent-yellow);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.pform-page .pform-index__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pform-page .pform-index__item {
+  min-width: 0;
+}
+
+.pform-page .pform-index__link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-label);
+  color: var(--color-label-text);
+  font: 700 12px/1.1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.pform-page .pform-index__link:hover {
+  border-color: var(--color-accent-orange);
+  background: var(--color-indigo-900);
+  color: var(--color-accent-yellow);
+}
+
+.pform-page .pform-index__no {
+  color: var(--color-accent-orange);
+  font: 700 10px/1 var(--font-slab);
+  letter-spacing: 0.08em;
+}
+
+.pform-page .pform-main {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.pform-page .pform-sheet {
+  position: relative;
+  min-width: 0;
+  padding: 18px 16px;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-paper-light);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(100% - 1px),
+    rgba(27, 27, 27, 0.06) 100%
+  );
+  background-size: 100% 32px;
+  box-shadow: 6px 6px 0 rgba(27, 27, 27, 0.14);
+  animation: pform-sheet-in 380ms var(--ease-out) both;
+}
+
+.pform-page .pform-sheet::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  left: -2px;
+  height: 6px;
+  background: var(--color-accent-orange);
+  transform-origin: left center;
+  animation: pform-rule-in 380ms var(--ease-out) 80ms both;
+}
+
+.pform-page .pform-sheet:nth-of-type(1) {
+  animation-delay: 60ms;
+}
+
+.pform-page .pform-sheet:nth-of-type(2) {
+  animation-delay: 120ms;
+}
+
+.pform-page .pform-sheet:nth-of-type(3) {
+  animation-delay: 180ms;
+}
+
+.pform-page .pform-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(27, 27, 27, 0.28);
+}
+
+.pform-page .pform-sheet__no {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 6px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-label-dark);
+  color: var(--color-accent-yellow);
+  font: 800 13px/1 var(--font-slab);
+  letter-spacing: 0.06em;
+}
+
+.pform-page .pform-sheet__title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(24px, 4vw, 30px)/1.05 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.pform-page .pform-sheet__note {
+  max-width: 62ch;
+  margin: 5px 0 0;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.45 var(--font-ui);
+}
+
+.pform-page .pform-block + .pform-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(27, 27, 27, 0.22);
+}
+
+.pform-page .pform-subhead {
+  margin: 0 0 10px;
+  color: var(--color-ink);
+  font: 700 15px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pform-page .pform-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pform-page .pform-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.pform-page .pform-field {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  min-width: 0;
+}
+
+.pform-page .pform-field--full {
+  grid-column: 1 / -1;
+}
+
+.pform-page .pform-field--check {
+  padding: 10px 12px;
+  border: 2px dashed rgba(27, 27, 27, 0.32);
+  background: var(--color-paper);
+}
+
+.pform-page .pform-field__label {
+  color: var(--color-label-dark);
+  font: 700 12px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pform-page .pform-field .pform-input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 500 15px/1.35 var(--font-ui);
+  box-shadow: inset 2px 2px 0 rgba(27, 27, 27, 0.07);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.pform-page .pform-field .pform-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.pform-page .pform-field .pform-input--file {
+  padding: 7px 9px;
+  background: var(--color-paper-light);
+}
+
+.pform-page .pform-field .pform-input--file::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 10px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+  font: 700 11px/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.pform-page .pform-field .pform-input:hover {
+  border-color: var(--color-indigo-900);
+}
+
+.pform-page .pform-field .pform-input:focus {
+  border-color: var(--color-indigo-900);
+  box-shadow: inset 2px 2px 0 rgba(27, 27, 27, 0.07),
+    0 0 0 3px var(--color-accent-orange);
+  outline: none;
+}
+
+.pform-page .pform-help {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 500 12px/1.4 var(--font-ui);
+}
+
+.pform-page .pform-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.pform-page .pform-check__input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-indigo-900);
+}
+
+.pform-page .pform-check__text {
+  color: var(--color-ink);
+  font: 600 14px/1.3 var(--font-ui);
+}
+
+.pform-page .pform-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(27, 27, 27, 0.22);
+}
+
+.pform-page .pform-btn,
+.pform-page .pform-btn[type="submit"],
+.pform-page .pform-btn[type="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-label);
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+  font: 700 12px/1 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.22);
+  transition: transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.pform-page .pform-btn:hover,
+.pform-page .pform-btn[type="submit"]:hover,
+.pform-page .pform-btn[type="button"]:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.pform-page .pform-btn:active,
+.pform-page .pform-btn[type="submit"]:active,
+.pform-page .pform-btn[type="button"]:active {
+  transform: translateY(1px);
+}
+
+.pform-page .pform-btn--ink {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-label-text);
+}
+
+.pform-page .pform-btn--accent {
+  border-color: var(--color-ink);
+  background: var(--color-accent-orange);
+  color: var(--color-ink);
+}
+
+.pform-page .pform-btn--ghost {
+  border-color: var(--color-ink);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.pform-page .pform-btn--ghost:hover {
+  background: var(--color-accent-yellow);
+  opacity: 1;
+}
+
+.pform-page .pform-btn--danger {
+  border-color: var(--color-ink);
+  background: var(--color-accent-red);
+  color: var(--color-label-text);
+}
+
+.pform-page .pform-upload {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 2px dashed rgba(27, 27, 27, 0.4);
+  background: var(--color-paper);
+  box-shadow: inset 3px 3px 0 rgba(27, 27, 27, 0.05);
+}
+
+.pform-page .pform-upload__form {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pform-page .pform-upload__form .pform-btn {
+  justify-self: start;
+}
+
+.pform-page .pform-empty {
+  max-width: none;
+  margin: 0;
+  padding: 22px 16px;
+  border: 2px dashed rgba(27, 27, 27, 0.32);
+  background: var(--color-paper);
+  color: var(--color-ink-soft);
+  font: 600 14px/1.4 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pform-page .pform-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.pform-page .pform-figure {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper-light);
+  box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.16);
+  animation: pform-item-in 320ms var(--ease-out) both;
+}
+
+.pform-page .pform-figure__frame {
+  position: relative;
+  min-width: 0;
+  border-bottom: 2px solid var(--color-ink);
+  background: var(--color-paper);
+}
+
+.pform-page .pform-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.pform-page .pform-figure__frame .pform-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+.pform-page .pform-figure__meta {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+}
+
+.pform-page .pform-figure__order {
+  color: var(--color-ink-soft);
+  font: 700 10px/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.pform-page .pform-figure__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.pform-page .pform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 3px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  font: 700 11px/1.1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.pform-page .pform-badge::before {
+  content: "";
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ink-soft);
+}
+
+.pform-page .pform-badge--primary {
+  border-color: var(--color-accent-orange);
+  background: var(--color-accent-yellow);
+}
+
+.pform-page .pform-badge--primary::before {
+  background: var(--color-accent-red);
+}
+
+.pform-page .pform-badge--active {
+  border-color: var(--color-accent-green);
+  background: var(--color-paper-light);
+}
+
+.pform-page .pform-badge--active::before {
+  background: var(--color-accent-green);
+}
+
+.pform-page .pform-badge--inactive {
+  border-color: rgba(27, 27, 27, 0.3);
+  background: var(--color-paper);
+  color: var(--color-ink-soft);
+}
+
+.pform-page .pform-badge--inactive::before {
+  background: var(--color-ink-soft);
+}
+
+.pform-page .pform-form-inline {
+  display: inline-flex;
+  min-width: 0;
+  margin: 0;
+}
+
+.pform-page .pform-action,
+.pform-page .pform-action[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-label);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 12px/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.pform-page .pform-action--primary {
+  border-color: var(--color-indigo-900);
+  color: var(--color-indigo-900);
+}
+
+.pform-page .pform-action--primary:hover {
+  background: var(--color-indigo-900);
+  color: var(--color-label-text);
+}
+
+.pform-page .pform-action--edit {
+  border-color: var(--color-indigo-900);
+  color: var(--color-indigo-900);
+}
+
+.pform-page .pform-action--edit:hover {
+  background: var(--color-indigo-900);
+  color: var(--color-label-text);
+}
+
+.pform-page .pform-action--danger {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+.pform-page .pform-action--danger:hover {
+  background: var(--color-accent-red);
+  color: var(--color-label-text);
+}
+
+.pform-page .pform-table-wrap {
+  min-width: 0;
+}
+
+.pform-page .pform-table {
+  width: 100%;
+  border: 2px solid var(--color-ink);
+  border-collapse: collapse;
+  background: var(--color-paper-light);
+}
+
+.pform-page .pform-table thead {
+  background: var(--color-label-dark);
+  color: var(--color-label-text);
+}
+
+.pform-page .pform-table th {
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-label-text);
+  font: 700 11px/1.2 var(--font-display);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+
+.pform-page .pform-table th:last-child,
+.pform-page .pform-table td:last-child {
+  text-align: right;
+}
+
+.pform-page .pform-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(27, 27, 27, 0.18);
+  color: var(--color-ink);
+  font: 500 14px/1.35 var(--font-ui);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.pform-page .pform-table tbody .pform-row {
+  background: transparent;
+  animation: pform-item-in 320ms var(--ease-out) both;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(even) {
+  background: rgba(27, 27, 27, 0.035);
+}
+
+.pform-page .pform-table tbody .pform-row:hover {
+  background: var(--color-paper);
+}
+
+.pform-page .pform-table tbody .pform-row:last-child td {
+  border-bottom: 0;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(1),
+.pform-page .pform-figure:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(2),
+.pform-page .pform-figure:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(3),
+.pform-page .pform-figure:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(4),
+.pform-page .pform-figure:nth-child(4) {
+  animation-delay: 160ms;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(5),
+.pform-page .pform-figure:nth-child(5) {
+  animation-delay: 200ms;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(6),
+.pform-page .pform-figure:nth-child(6) {
+  animation-delay: 240ms;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(7),
+.pform-page .pform-figure:nth-child(7) {
+  animation-delay: 280ms;
+}
+
+.pform-page .pform-table tbody .pform-row:nth-child(8),
+.pform-page .pform-figure:nth-child(8) {
+  animation-delay: 280ms;
+}
+
+.pform-page .pform-mono {
+  color: var(--color-ink-soft);
+  font: 600 13px/1.3 var(--font-ui);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.pform-page .pform-stock {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  padding: 3px 8px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 700 13px/1 var(--font-display);
+}
+
+.pform-page .pform-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 10px;
+}
+
+.pform-page .pform-add {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(27, 27, 27, 0.28);
+}
+
+.pform-page .pform-add-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+  min-width: 0;
+}
+
+.pform-page .pform-add-grid__submit {
+  min-width: 0;
+}
+
+.pform-page .pform-add-grid__submit .pform-btn {
+  width: 100%;
+}
+
+.pform-page .pform-dialog {
+  width: min(92vw, 460px);
+  max-width: 460px;
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 3px solid var(--color-ink);
+  border-top: 8px solid var(--color-accent-orange);
+  border-radius: 0;
+  background: var(--color-paper-light);
+  color: var(--color-ink);
+  box-shadow: 8px 8px 0 rgba(27, 27, 27, 0.3);
+  overflow-y: auto;
+}
+
+.pform-page .pform-dialog:not([open]) {
+  display: none;
+}
+
+.pform-page .pform-dialog[open] {
+  animation: pform-dialog-in 240ms var(--ease-out) both;
+}
+
+.pform-dialog::backdrop {
+  background: rgba(27, 27, 27, 0.55);
+  animation: pform-backdrop-in 220ms var(--ease-out) both;
+}
+
+.pform-page .pform-dialog__kicker {
+  margin: 0 0 4px;
+  color: var(--color-accent-red);
+  font: 700 10px/1 var(--font-slab);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.pform-page .pform-dialog__title {
+  margin: 0;
+  color: var(--color-ink);
+  font: 800 clamp(26px, 5vw, 32px)/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.pform-page .pform-dialog__name {
+  max-width: none;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 2px dashed rgba(27, 27, 27, 0.3);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 700 15px/1.3 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.pform-page .pform-dialog__name[hidden] {
+  display: none;
+}
+
+.pform-page .pform-dialog__hint {
+  margin: 8px 0 0;
+  color: var(--color-ink-soft);
+  font: 500 13px/1.45 var(--font-ui);
+}
+
+.pform-page .pform-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pform-page .pform-back:focus-visible,
+.pform-page .pform-index__link:focus-visible,
+.pform-page .pform-field .pform-input:focus-visible,
+.pform-page .pform-check__input:focus-visible,
+.pform-page .pform-btn:focus-visible,
+.pform-page .pform-action:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.pform-page .pform-index__link:focus-visible {
+  outline-color: var(--color-accent-yellow);
+}
+
+@keyframes pform-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pform-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes pform-rule-in {
+  from {
+    opacity: 0.3;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pform-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pform-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pform-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pform-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pform-page .pform-layout {
+    grid-template-columns: 216px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+
+  .pform-page .pform-index {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+
+  .pform-page .pform-index__list {
+    display: grid;
+    gap: 4px;
+  }
+
+  .pform-page .pform-index__link {
+    width: 100%;
+  }
+
+  .pform-page .pform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .pform-page .pform-add-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+  }
+
+  .pform-page .pform-add-grid__submit .pform-btn {
+    width: auto;
+    min-width: 96px;
+  }
+
+  .pform-page .pform-upload__form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .pform-page .pform-upload__form .pform-btn {
+    justify-self: end;
+  }
+
+  .pform-page .pform-form__actions .pform-btn {
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 899px) {
+  .pform-page .pform-sheet {
+    padding: 16px 14px;
+  }
+
+  .pform-page .pform-table {
+    border: 0;
+    background: transparent;
+  }
+
+  .pform-page .pform-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .pform-page .pform-table,
+  .pform-page .pform-table tbody,
+  .pform-page .pform-table tr,
+  .pform-page .pform-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .pform-page .pform-table tbody {
+    display: grid;
+    gap: 12px;
+    background: transparent;
+  }
+
+  .pform-page .pform-table tbody .pform-row {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper-light);
+    box-shadow: 3px 3px 0 rgba(27, 27, 27, 0.14);
+  }
+
+  .pform-page .pform-table tbody .pform-row:nth-child(even) {
+    background: var(--color-paper-light);
+  }
+
+  .pform-page .pform-table tbody .pform-row:hover {
+    background: var(--color-paper);
+  }
+
+  .pform-page .pform-table td {
+    display: grid;
+    grid-template-columns: minmax(72px, 92px) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(27, 27, 27, 0.18);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .pform-page .pform-table td[data-label]::before {
+    content: attr(data-label);
+    padding-top: 2px;
+    color: var(--color-ink-soft);
+    font: 700 10px/1.4 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    overflow-wrap: anywhere;
+  }
+
+  .pform-page .pform-table tbody .pform-row td:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .pform-page .pform-actions {
+    justify-content: flex-start;
+  }
+
+  .pform-page .pform-sheet__title {
+    font-size: 28px;
+  }
+
+  .pform-page .pform-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .pform-page .pform-dialog {
+    margin: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .pform-page {
+    gap: 14px;
+  }
+
+  .pform-page .pform-head__side {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pform-page .pform-title {
+    font-size: 34px;
+  }
+
+  .pform-page .pform-stamp {
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+
+  .pform-page .pform-sheet {
+    padding: 14px 12px;
+    box-shadow: 4px 4px 0 rgba(27, 27, 27, 0.14);
+  }
+
+  .pform-page .pform-sheet__title {
+    font-size: 24px;
+  }
+
+  .pform-page .pform-index {
+    padding: 10px;
+  }
+
+  .pform-page .pform-index__list {
+    gap: 4px;
+  }
+
+  .pform-page .pform-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .pform-page .pform-upload__form .pform-btn,
+  .pform-page .pform-add-grid__submit .pform-btn,
+  .pform-page .pform-form__actions .pform-btn {
+    width: 100%;
+  }
+
+  .pform-page .pform-form__actions,
+  .pform-page .pform-dialog__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pform-page .pform-dialog__actions .pform-btn {
+    width: 100%;
+  }
+
+  .pform-page .pform-figure__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pform-page .pform-figure__actions .pform-form-inline,
+  .pform-page .pform-figure__actions .pform-action,
+  .pform-page .pform-figure__actions .pform-action[type="submit"] {
+    width: 100%;
+  }
+
+  .pform-page .pform-actions {
+    width: 100%;
+  }
+
+  .pform-page .pform-actions .pform-action,
+  .pform-page .pform-actions .pform-action[type="submit"],
+  .pform-page .pform-actions .pform-form-inline {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .pform-page .pform-meta {
+    font-size: 12px;
+  }
+
+  .pform-page .pform-sheet {
+    padding: 12px 10px;
+  }
+
+  .pform-page .pform-sheet__head {
+    gap: 8px;
+  }
+
+  .pform-page .pform-sheet__no {
+    min-width: 30px;
+    min-height: 30px;
+    font-size: 11px;
+  }
+
+  .pform-page .pform-table tbody .pform-row {
+    padding: 10px;
+  }
+
+  .pform-page .pform-table td {
+    grid-template-columns: minmax(64px, 78px) minmax(0, 1fr);
+  }
+
+  .pform-page .pform-upload {
+    padding: 10px;
+  }
+
+  .pform-page .pform-gallery {
+    gap: 10px;
+  }
+
+  .pform-page .pform-dialog {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    padding: 16px;
+  }
+
+  .pform-page .pform-dialog__title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pform-page .pform-head,
+  .pform-page .pform-stamp,
+  .pform-page .pform-sheet,
+  .pform-page .pform-sheet::before,
+  .pform-page .pform-figure,
+  .pform-page .pform-table tbody .pform-row,
+  .pform-page .pform-dialog[open],
+  .pform-dialog::backdrop,
+  .pform-page .pform-back,
+  .pform-page .pform-index__link,
+  .pform-page .pform-field .pform-input,
+  .pform-page .pform-btn,
+  .pform-page .pform-btn[type="submit"],
+  .pform-page .pform-btn[type="button"],
+  .pform-page .pform-action,
+  .pform-page .pform-action[type="submit"] {
+    animation: none;
+    transition: none;
+  }
+}
